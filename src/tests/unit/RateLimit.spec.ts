@@ -1,14 +1,16 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { checkRateLimit, resetRateLimit } from '@/lib/rate-limit';
+import { checkRateLimit, resetRateLimit, clearAllRateLimits } from '@/lib/rate-limit';
 
 describe('Rate Limiting', () => {
   beforeEach(() => {
     // Clear rate limit store before each test
+    clearAllRateLimits();
     vi.useFakeTimers();
   });
 
   afterEach(() => {
     vi.useRealTimers();
+    clearAllRateLimits();
   });
 
   describe('checkRateLimit', () => {

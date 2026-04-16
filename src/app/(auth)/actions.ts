@@ -13,6 +13,12 @@ import { revalidatePath } from "next/cache";
 import { Result } from "@/lib/result";
 import { getClinicId } from "@/lib/auth";
 import { checkRateLimit, resetRateLimit } from "@/lib/rate-limit";
+import {
+  validateAuthInput,
+  validateSignupInput,
+  sanitizeEmail,
+  sanitizeString,
+} from "@/middleware/validation";
 import { Clinic } from "@/domain/clinic/Clinic";
 import { Appointment } from "@/domain/appointment/Appointment";
 import { Client } from "@/domain/client/Client";
@@ -24,87 +30,127 @@ import { PaginatedResult } from "@/lib/pagination";
 // ============ AUTH ACTIONS ============
 
 export async function loginAction(formData: FormData): Promise<Result<void>> {
-  const email = formData.get("email")?.toString();
-  const password = formData.get("password")?.toString();
+  const email = formData.get("email")?.toString() || "";
+  const password = formData.get("password")?.toString() || "";
 
-  if (!email || !password) {
-    return Result.fail("Email and password are required.");
+  // Input validation
+  const validationResult = validateAuthInput(email, password);
+  if (!validationResult.success) {
+    logger.debug("Login validation failed", { error: validationResult.error });
+    return validationResult;
   }
 
-  // Rate limiting: 5 login attempts per hour
-  const rateLimitResult = checkRateLimit(`login:${email}`, 5, 3600000);
+  // Sanitize email
+  const sanitizedEmail = sanitizeEmail(email);
+  if (!sanitizedEmail) {
+    return Result.fail("Invalid email format.");
+  }
+
+  // Rate limiting: 10 login attempts per 30 minutes
+  const rateLimitKey = `login:${sanitizedEmail}`;
+  const rateLimitResult = checkRateLimit(rateLimitKey, 10, 1800000); // 30 minutes
   if (!rateLimitResult.success) {
-    logger.warn(`Login rate limit exceeded`);
+    logger.debug("Login rate limit exceeded", {
+      email: sanitizedEmail,
+      retryAfter: rateLimitResult.retryAfterSeconds,
+    });
     return Result.fail(
       `Too many login attempts. Please try again in ${rateLimitResult.retryAfterSeconds} seconds.`
     );
   }
 
-  logger.debug("Login attempt");
+  logger.debug("Login attempt", { email: sanitizedEmail });
 
-  const result = await AuthUseCase.signIn(email, password);
-  
+  const result = await AuthUseCase.signIn(sanitizedEmail, password);
+
   if (result.success) {
     const clinicId = await getClinicId();
-    
+
     if (!clinicId) {
       logger.error("No clinic ID found after login");
       return Result.fail("User authenticated but clinic information not found. Please contact support.");
     }
-    
+
     // Reset rate limit on successful login
-    resetRateLimit(`login:${email}`);
+    resetRateLimit(rateLimitKey);
     logger.success("Login successful");
-    
-    await new Promise(resolve => setTimeout(resolve, 800));
+
+    await new Promise((resolve) => setTimeout(resolve, 800));
     redirect("/dashboard");
   }
 
-  logger.error("Login failed", result.error);
+  logger.error("Login failed", new Error(String(result.error)));
   return result;
 }
 
-export async function signupAction(formData: FormData): Promise<Result<{ clinicId: string }>> {
-  const firstName = formData.get("firstName")?.toString();
-  const lastName = formData.get("lastName")?.toString();
-  const email = formData.get("email")?.toString();
-  const password = formData.get("password")?.toString();
-  const clinicName = formData.get("clinicName")?.toString();
+export async function signupAction(
+  formData: FormData
+): Promise<Result<{ clinicId: string }>> {
+  const firstName = formData.get("firstName")?.toString() || "";
+  const lastName = formData.get("lastName")?.toString() || "";
+  const email = formData.get("email")?.toString() || "";
+  const password = formData.get("password")?.toString() || "";
+  const clinicName = formData.get("clinicName")?.toString() || "";
 
-  if (!email || !password || !clinicName || !firstName) {
-    return Result.fail("All fields are required.");
+  // Input validation
+  const validationResult = validateSignupInput(email, password, clinicName, firstName, lastName);
+  if (!validationResult.success) {
+    logger.debug("Signup validation failed", { error: validationResult.error });
+    return validationResult;
   }
 
-  // Rate limiting: 3 signup attempts per hour per IP/email
-  const rateLimitResult = checkRateLimit(`signup:${email}`, 3, 3600000);
+  // Sanitize inputs
+  const sanitizedEmail = sanitizeEmail(email);
+  if (!sanitizedEmail) {
+    return Result.fail("Invalid email format.");
+  }
+
+  const sanitizedFirstName = sanitizeString(firstName, 50);
+  const sanitizedLastName = sanitizeString(lastName, 50);
+  const sanitizedClinicName = sanitizeString(clinicName, 100);
+
+  // Rate limiting: 5 signup attempts per hour per email
+  const rateLimitKey = `signup:${sanitizedEmail}`;
+  const rateLimitResult = checkRateLimit(rateLimitKey, 5, 3600000); // 1 hour
   if (!rateLimitResult.success) {
-    logger.warn(`Signup rate limit exceeded`);
+    logger.debug("Signup rate limit exceeded", {
+      email: sanitizedEmail,
+      retryAfter: rateLimitResult.retryAfterSeconds,
+    });
     return Result.fail(
       `Too many signup attempts. Please try again in ${rateLimitResult.retryAfterSeconds} seconds.`
     );
   }
 
-  logger.debug("Signup attempt");
+  logger.debug("Signup attempt", { email: sanitizedEmail });
 
-  const result = await AuthUseCase.signUp(email, password, clinicName, firstName, lastName ?? "");
+  const result = await AuthUseCase.signUp(
+    sanitizedEmail,
+    password,
+    sanitizedClinicName,
+    sanitizedFirstName,
+    sanitizedLastName
+  );
 
   if (result.success) {
-    logger.debug("Getting clinic ID after signup");
+    logger.debug("Getting clinic ID after signup", { email: sanitizedEmail });
     const clinicId = await getClinicId();
-    
+
     if (!clinicId) {
       logger.error("No clinic ID found after signup");
-      return Result.fail("Registration successful, but clinic information could not be retrieved. Please try logging in.");
+      return Result.fail(
+        "Registration successful, but clinic information could not be retrieved. Please try logging in."
+      );
     }
-    
+
     // Reset rate limit on successful signup
-    resetRateLimit(`signup:${email}`);
+    resetRateLimit(rateLimitKey);
     logger.success("Signup successful");
-    
+
     return Result.ok({ clinicId });
   }
 
-  logger.error("Signup failed", result.error);
+  logger.error("Signup failed", new Error(String(result.error)));
   return result;
 }
 
