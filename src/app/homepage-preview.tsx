@@ -5,16 +5,16 @@
 
 export default function Homepage() {
   const colors = {
-    primary: '#1E40AF',
-    primaryLight: '#3B82F6',
-    success: '#10B981',
-    white: '#FFFFFF',
-    lightGray: '#F8FAFC',
-    darkGray: '#1E293B',
+    primary: 'var(--color-primary)',
+    primaryLight: 'var(--color-primary-light)',
+    success: 'var(--color-success)',
+    white: 'var(--card-bg)',
+    lightGray: 'var(--color-bg)',
+    darkGray: 'var(--color-text)',
   };
 
   return (
-    <div style={{ fontFamily: 'Inter, sans-serif', color: colors.darkGray, backgroundColor: colors.white }}>
+    <div style={{ fontFamily: 'var(--font-sans)', color: colors.darkGray, backgroundColor: colors.white }}>
       {/* HEADER */}
       <header
         style={{
@@ -23,7 +23,7 @@ export default function Homepage() {
           alignItems: 'center',
           padding: '20px 40px',
           backgroundColor: colors.white,
-          borderBottom: '1px solid #e2e8f0',
+          borderBottom: '1px solid var(--color-border)',
           position: 'sticky',
           top: 0,
           zIndex: 100,
@@ -66,7 +66,7 @@ export default function Homepage() {
           gridTemplateColumns: '1fr 1fr',
           gap: '40px',
           padding: '80px 40px',
-          backgroundColor: `linear-gradient(135deg, ${colors.lightGray} 0%, ${colors.white} 100%)`,
+          background: `linear-gradient(135deg, var(--color-bg) 0%, var(--card-bg) 100%)`,
           alignItems: 'center',
         }}
       >
@@ -85,7 +85,7 @@ export default function Homepage() {
           <p
             style={{
               fontSize: '18px',
-              color: '#64748B',
+              color: 'var(--color-text-muted)',
               lineHeight: '1.6',
               marginBottom: '32px',
               maxWidth: '500px',
@@ -125,7 +125,7 @@ export default function Homepage() {
         </div>
         <div
           style={{
-            backgroundColor: `linear-gradient(135deg, ${colors.primary} 0%, ${colors.primaryLight} 100%)`,
+            background: `linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%)`,
             height: '400px',
             borderRadius: '12px',
             display: 'flex',
@@ -153,7 +153,7 @@ export default function Homepage() {
           >
             Funcionalidades principais
           </h2>
-          <p style={{ fontSize: '18px', color: '#64748B' }}>
+          <p style={{ fontSize: '18px', color: 'var(--color-text-muted)' }}>
             Tudo que você precisa para gerenciar sua clínica em um único lugar
           </p>
         </div>
@@ -178,7 +178,7 @@ export default function Homepage() {
           ].map((feature) => (
             <div
               key={feature.title}
-              style={{
+                style={{
                 backgroundColor: colors.lightGray,
                 padding: '32px',
                 borderRadius: '12px',
@@ -196,7 +196,7 @@ export default function Homepage() {
               >
                 {feature.title}
               </h3>
-              <p style={{ fontSize: '16px', color: '#64748B', lineHeight: '1.6' }}>
+                  <p style={{ fontSize: '16px', color: 'var(--color-text-muted)', lineHeight: '1.6' }}>
                 {feature.description}
               </p>
             </div>
@@ -266,13 +266,13 @@ export default function Homepage() {
         >
           Pronto para transformar sua clínica?
         </h2>
-        <p
-          style={{
-            fontSize: '18px',
-            marginBottom: '32px',
-            opacity: 0.9,
-          }}
-        >
+          <p
+            style={{
+              fontSize: '18px',
+              marginBottom: '32px',
+              opacity: 0.9,
+            }}
+          >
           Comece agora e tenha 30 dias de teste grátis
         </p>
         <button
@@ -298,35 +298,35 @@ export default function Homepage() {
           backgroundColor: colors.darkGray,
           color: colors.white,
           textAlign: 'center',
-          borderTop: `1px solid #475569`,
+          borderTop: `1px solid var(--color-gray-600)`,
         }}
       >
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '32px', marginBottom: '32px' }}>
           <div style={{ textAlign: 'left' }}>
             <h4 style={{ fontWeight: 'bold', marginBottom: '12px' }}>BeautyFlow</h4>
-            <p style={{ fontSize: '14px', color: '#cbd5e1' }}>
+            <p style={{ fontSize: '14px', color: 'var(--scrollbar-thumb)' }}>
               Sistema de gestão para clínicas de estética
             </p>
           </div>
           <div style={{ textAlign: 'left' }}>
             <h4 style={{ fontWeight: 'bold', marginBottom: '12px' }}>Produto</h4>
             <ul style={{ listStyle: 'none', padding: 0, fontSize: '14px' }}>
-              <li><a href="#" style={{ color: '#cbd5e1', textDecoration: 'none' }}>Funcionalidades</a></li>
-              <li><a href="#" style={{ color: '#cbd5e1', textDecoration: 'none' }}>Preços</a></li>
-              <li><a href="#" style={{ color: '#cbd5e1', textDecoration: 'none' }}>Documentação</a></li>
+              <li><a href="#" style={{ color: 'var(--scrollbar-thumb)', textDecoration: 'none' }}>Funcionalidades</a></li>
+              <li><a href="#" style={{ color: 'var(--scrollbar-thumb)', textDecoration: 'none' }}>Preços</a></li>
+              <li><a href="#" style={{ color: 'var(--scrollbar-thumb)', textDecoration: 'none' }}>Documentação</a></li>
             </ul>
           </div>
           <div style={{ textAlign: 'left' }}>
             <h4 style={{ fontWeight: 'bold', marginBottom: '12px' }}>Empresa</h4>
             <ul style={{ listStyle: 'none', padding: 0, fontSize: '14px' }}>
-              <li><a href="#" style={{ color: '#cbd5e1', textDecoration: 'none' }}>Sobre</a></li>
-              <li><a href="#" style={{ color: '#cbd5e1', textDecoration: 'none' }}>Blog</a></li>
-              <li><a href="#" style={{ color: '#cbd5e1', textDecoration: 'none' }}>Contato</a></li>
+              <li><a href="#" style={{ color: 'var(--scrollbar-thumb)', textDecoration: 'none' }}>Sobre</a></li>
+              <li><a href="#" style={{ color: 'var(--scrollbar-thumb)', textDecoration: 'none' }}>Blog</a></li>
+              <li><a href="#" style={{ color: 'var(--scrollbar-thumb)', textDecoration: 'none' }}>Contato</a></li>
             </ul>
           </div>
         </div>
-        <div style={{ borderTop: '1px solid #475569', paddingTop: '24px' }}>
-          <p style={{ fontSize: '14px', color: '#cbd5e1' }}>
+          <div style={{ borderTop: '1px solid var(--color-gray-600)', paddingTop: '24px' }}>
+          <p style={{ fontSize: '14px', color: 'var(--scrollbar-thumb)' }}>
             © 2026 BeautyFlow. Todos os direitos reservados.
           </p>
         </div>

@@ -20,7 +20,7 @@ interface RateLimitEntry {
 const rateLimitStore: Map<string, RateLimitEntry> = new Map();
 
 // Lazy initialization for Redis client
-let redisClient: ReturnType<typeof createClient> | null = null;
+const redisClient: ReturnType<typeof createClient> | null = null;
 let useRedis = false;
 
 function initializeRedis() {

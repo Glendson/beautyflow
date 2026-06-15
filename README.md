@@ -211,3 +211,71 @@ BeautyFlow supports multiple languages:
 ## 🛡️ License
 
 This project is private and intended for the BeautyFlow SaaS platform.
+
+## Banco de Dados — Workflow de Migrations
+
+Este repositório utiliza **Supabase Migrations** para gerenciar o schema do banco. Siga as regras abaixo para todas as mudanças de banco de dados:
+
+- **Nunca** execute SQL diretamente no painel do Supabase para mudanças estruturais em produção. Sempre crie uma migration.
+- Coloque as migrations em: `/supabase/migrations/`
+- Nome das migrations: `YYYYMMDDHHMMSS_nome_descritivo.sql` (ex: `20260615103000_add_payments_table.sql`).
+
+Fluxo recomendado:
+
+1. (Opcional) Faça login no Supabase CLI:
+
+```bash
+supabase login
+```
+
+2. (Opcional) Linke ao projeto remoto usando o `project-ref` (ex: encontrado em `.env.local`):
+
+```bash
+supabase link --project-ref epkkwyrebbsyeougwswd
+```
+
+3. Para importar o schema remoto (gera base local):
+
+```bash
+npm run db:pull
+```
+
+4. Criar uma nova migration:
+
+- Manual: crie um arquivo `.sql` em `/supabase/migrations/` usando o padrão de timestamp.
+- Teste localmente com um dry-run:
+
+```bash
+npm run db:push -- --dry-run
+```
+
+5. Aplicar migrations localmente / em ambiente de staging:
+
+```bash
+npm run db:push
+```
+
+6. Reset local (apagar DB local e reaplicar migrations):
+
+```bash
+npm run db:reset
+```
+
+7. Gerar tipos TypeScript a partir do schema:
+
+```bash
+npm run db:types
+```
+
+8. Seed de teste (opcional):
+
+```bash
+npm run seed
+```
+
+Notas importantes:
+
+- Para executar `db:pull` ou operações remotas é preciso estar autenticado com o Supabase CLI (`supabase login`) ou definir a variável de ambiente `SUPABASE_ACCESS_TOKEN`. Não envie tokens por chat.
+- Antes de abrir PRs que mudam o banco, inclua a migration gerada e um breve descritivo no commit message.
+- Sempre inclua RLS e policies nas migrations quando criar/alterar tabelas que armazenam dados multi-tenant.
+

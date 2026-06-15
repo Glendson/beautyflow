@@ -133,7 +133,7 @@ export default function EmployeeList({
                 <tr key={e.id} className="group">
                   <td>
                     <div className="flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-full flex items-center justify-center text-sm font-semibold text-white" style={{ background: "linear-gradient(135deg, #ec4899, #8b5cf6)" }}>
+                      <div className="w-9 h-9 rounded-full flex items-center justify-center text-sm font-semibold text-white" style={{ background: "var(--brand-gradient)" }}>
                         {e.name.charAt(0).toUpperCase()}
                       </div>
                       <span className="font-medium text-gray-900">{e.name}</span>

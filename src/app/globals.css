@@ -17,7 +17,7 @@
   --color-text: #1E293B;
   --color-text-muted: #64748B;
   --color-border: #E2E8F0;
-  
+
   /* Status Colors */
   --color-danger: #EF4444;
   --color-danger-light: #FEE2E2;
@@ -25,7 +25,39 @@
   --color-warning-light: #FEF3C7;
   --color-success: #10B981;
   --color-success-light: #D1FAE5;
-  
+
+  /* Additional semantic colors */
+  --color-heading: #0F172A;
+  --color-placeholder: #94A3B8;
+  --color-border-muted: #D1D5DB;
+  --color-border-light: #E5E7EB;
+  --color-surface: #F9FAFB;
+  --color-row-hover: #FAF5FF;
+  --color-gray-600: #475569;
+  --color-gray-700: #374151;
+  --color-gray-800: #334155;
+
+  /* Badge colors */
+  --badge-blue-bg: #EFF6FF;
+  --badge-blue-fg: #1D4ED8;
+  --badge-green-bg: #F0FDF4;
+  --badge-green-fg: #15803D;
+  --badge-red-bg: #FEF2F2;
+  --badge-red-fg: #B91C1C;
+  --badge-amber-bg: #FFFBEB;
+  --badge-amber-fg: #B45309;
+  --badge-pink-bg: #FDF2F8;
+  --badge-pink-fg: #BE185D;
+  --badge-violet-bg: #F5F3FF;
+  --badge-violet-fg: #6D28D9;
+
+  /* Scrollbar */
+  --scrollbar-thumb: #CBD5E1;
+  --scrollbar-thumb-hover: #94A3B8;
+
+  /* Focus */
+  --color-focus: #C084FC;
+
   /* Spacing */
   --spacing-xs: 4px;
   --spacing-sm: 8px;
@@ -54,6 +86,19 @@
   
   /* Typography */
   --font-sans: "Inter", -apple-system, system-ui, sans-serif;
+
+  /* Aliases (legacy / theme compatibility) */
+  --background: var(--color-bg);
+  --foreground: var(--color-text);
+
+  /* Card tokens */
+  --card-bg: #ffffff;
+  --card-border: var(--color-bg-secondary);
+  --card-shadow: var(--shadow-md);
+  --card-shadow-hover: var(--shadow-lg);
+
+  /* Brand gradient */
+  --brand-gradient: linear-gradient(90deg, var(--color-primary), var(--color-accent));
 }
 
 @theme inline {

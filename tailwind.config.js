@@ -8,32 +8,32 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        // Primary colors (Blue)
-        'primary-dark': '#1E40AF',
-        'primary': '#3B82F6',
-        'primary-light': '#DBEAFE',
-        
+        // Primary colors (Blue) mapped to CSS variables
+        'primary-dark': 'var(--color-primary-dark)',
+        'primary': 'var(--color-primary)',
+        'primary-light': 'var(--color-primary-light)',
+
         // Accent (Green)
-        'accent': '#10B981',
-        'accent-light': '#D1FAE5',
-        
+        'accent': 'var(--color-accent)',
+        'accent-light': 'var(--color-accent-light)',
+
         // Neutral/Gray
-        'bg-primary': '#F8FAFC',
-        'bg-secondary': '#F1F5F9',
-        'text-primary': '#1E293B',
-        'text-muted': '#64748B',
-        'border': '#E2E8F0',
-        
+        'bg-primary': 'var(--color-bg)',
+        'bg-secondary': 'var(--color-bg-secondary)',
+        'text-primary': 'var(--color-text)',
+        'text-muted': 'var(--color-text-muted)',
+        'border': 'var(--color-border)',
+
         // Status colors
-        'danger': '#EF4444',
-        'danger-light': '#FEE2E2',
-        'warning': '#F59E0B',
-        'warning-light': '#FEF3C7',
-        'success': '#10B981',
-        'success-light': '#D1FAE5'
+        'danger': 'var(--color-danger)',
+        'danger-light': 'var(--color-danger-light)',
+        'warning': 'var(--color-warning)',
+        'warning-light': 'var(--color-warning-light)',
+        'success': 'var(--color-success)',
+        'success-light': 'var(--color-success-light)'
       },
       fontFamily: {
-        sans: ['Inter', 'ui-sans-serif', 'system-ui']
+        sans: ['var(--font-sans)', 'ui-sans-serif', 'system-ui']
       },
       fontSize: {
         xs: ['12px', '16px'],
@@ -46,28 +46,28 @@ module.exports = {
       },
       borderRadius: {
         none: '0',
-        sm: '4px',
-        md: '8px',
-        lg: '12px',
-        xl: '16px',
+        sm: 'var(--radius-sm)',
+        md: 'var(--radius-md)',
+        lg: 'var(--radius-lg)',
+        xl: 'var(--radius-xl)',
         full: '9999px'
       },
       boxShadow: {
         none: 'none',
-        sm: '0 1px 2px 0 rgba(0, 0, 0, 0.05)',
-        md: '0 4px 6px -1px rgba(0, 0, 0, 0.1)',
-        lg: '0 10px 15px -3px rgba(0, 0, 0, 0.1)',
-        xl: '0 20px 25px -5px rgba(0, 0, 0, 0.1)',
-        soft: '0 6px 20px rgba(16, 24, 40, 0.08)'
+        sm: 'var(--shadow-sm)',
+        md: 'var(--shadow-md)',
+        lg: 'var(--shadow-lg)',
+        xl: 'var(--shadow-xl)',
+        soft: 'var(--shadow-soft)'
       },
       spacing: {
-        xs: '4px',
-        sm: '8px',
-        md: '12px',
-        lg: '16px',
-        xl: '24px',
-        '2xl': '32px',
-        '3xl': '48px'
+        xs: 'var(--spacing-xs)',
+        sm: 'var(--spacing-sm)',
+        md: 'var(--spacing-md)',
+        lg: 'var(--spacing-lg)',
+        xl: 'var(--spacing-xl)',
+        '2xl': 'var(--spacing-2xl)',
+        '3xl': 'var(--spacing-3xl)'
       }
     }
   },
