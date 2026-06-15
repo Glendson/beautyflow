@@ -5,16 +5,16 @@
 
 export default function AuthPreview() {
   const colors = {
-    primary: '#1E40AF',
-    primaryLight: '#3B82F6',
-    success: '#10B981',
-    white: '#FFFFFF',
-    lightGray: '#F8FAFC',
-    darkGray: '#1E293B',
+    primary: 'var(--color-primary)',
+    primaryLight: 'var(--color-primary-light)',
+    success: 'var(--color-success)',
+    white: 'var(--card-bg)',
+    lightGray: 'var(--color-bg)',
+    darkGray: 'var(--color-text)',
   };
 
   return (
-    <div style={{ fontFamily: 'Inter, sans-serif', backgroundColor: colors.lightGray, minHeight: '100vh', display: 'flex', gap: '40px', padding: '40px' }}>
+    <div style={{ fontFamily: 'var(--font-sans)', backgroundColor: colors.lightGray, minHeight: '100vh', display: 'flex', gap: '40px', padding: '40px' }}>
       {/* LOGIN */}
       <div style={{ flex: 1 }}>
         <h2 style={{ fontSize: '24px', fontWeight: 'bold', color: colors.darkGray, marginBottom: '24px' }}>
@@ -24,7 +24,7 @@ export default function AuthPreview() {
           {/* Left Side - Gradient */}
           <div
             style={{
-              background: `linear-gradient(135deg, ${colors.primary} 0%, ${colors.success} 100%)`,
+              background: `linear-gradient(135deg, var(--color-primary) 0%, var(--color-success) 100%)`,
               display: 'flex',
               flexDirection: 'column',
               justifyContent: 'center',
@@ -64,7 +64,7 @@ export default function AuthPreview() {
                   width: '100%',
                   padding: '12px',
                   fontSize: '16px',
-                  border: `1px solid #e2e8f0`,
+                  border: `1px solid var(--color-border)`,
                   borderRadius: '6px',
                   boxSizing: 'border-box',
                 }}
@@ -82,7 +82,7 @@ export default function AuthPreview() {
                   width: '100%',
                   padding: '12px',
                   fontSize: '16px',
-                  border: `1px solid #e2e8f0`,
+                  border: `1px solid var(--color-border)`,
                   borderRadius: '6px',
                   boxSizing: 'border-box',
                 }}
@@ -110,7 +110,7 @@ export default function AuthPreview() {
               Entrar
             </button>
 
-            <p style={{ fontSize: '14px', color: '#64748B', textAlign: 'center' }}>
+            <p style={{ fontSize: '14px', color: 'var(--color-text-muted)', textAlign: 'center' }}>
               Não tem conta? <a href="#" style={{ color: colors.primary, textDecoration: 'none', fontWeight: '600' }}>Cadastre-se</a>
             </p>
           </div>
@@ -126,7 +126,7 @@ export default function AuthPreview() {
           {/* Left Side - Gradient */}
           <div
             style={{
-              background: `linear-gradient(135deg, ${colors.success} 0%, ${colors.primaryLight} 100%)`,
+              background: `linear-gradient(135deg, var(--color-success) 0%, var(--color-primary-light) 100%)`,
               display: 'flex',
               flexDirection: 'column',
               justifyContent: 'center',
@@ -167,7 +167,7 @@ export default function AuthPreview() {
                   width: '100%',
                   padding: '10px',
                   fontSize: '14px',
-                  border: `1px solid #e2e8f0`,
+                  border: `1px solid var(--color-border)`,
                   borderRadius: '6px',
                   boxSizing: 'border-box',
                 }}
@@ -181,11 +181,11 @@ export default function AuthPreview() {
               <input
                 type="text"
                 placeholder="Seu nome"
-                style={{
+                  style={{
                   width: '100%',
                   padding: '10px',
                   fontSize: '14px',
-                  border: `1px solid #e2e8f0`,
+                  border: `1px solid var(--color-border)`,
                   borderRadius: '6px',
                   boxSizing: 'border-box',
                 }}
@@ -199,11 +199,11 @@ export default function AuthPreview() {
               <input
                 type="email"
                 placeholder="seu@email.com"
-                style={{
+                  style={{
                   width: '100%',
                   padding: '10px',
                   fontSize: '14px',
-                  border: `1px solid #e2e8f0`,
+                  border: `1px solid var(--color-border)`,
                   borderRadius: '6px',
                   boxSizing: 'border-box',
                 }}
@@ -246,7 +246,7 @@ export default function AuthPreview() {
               Cadastrar
             </button>
 
-            <p style={{ fontSize: '12px', color: '#64748B', textAlign: 'center' }}>
+            <p style={{ fontSize: '14px', color: 'var(--color-text-muted)', textAlign: 'center' }}>
               Já tem conta? <a href="#" style={{ color: colors.success, textDecoration: 'none', fontWeight: '600' }}>Entrar</a>
             </p>
           </div>
