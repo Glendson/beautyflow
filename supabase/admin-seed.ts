@@ -11,6 +11,11 @@
  * 2. Run: npx tsx supabase/admin-seed.ts
  */
 
+import dotenv from 'dotenv'
+
+// Load local environment variables from .env.local when running the script
+dotenv.config({ path: '.env.local' })
+
 const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 const publishableKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY;
 

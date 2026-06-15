@@ -1,0 +1,55 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e1]:
+  - generic [ref=e2]:
+    - generic [ref=e4]:
+      - heading "Comece agora!" [level=1] [ref=e5]
+      - paragraph [ref=e6]: Junte-se a centenas de clínicas usando BeautyFlow para gerenciar seus serviços e crescer seus negócios.
+      - generic [ref=e7]:
+        - generic [ref=e8]: 🚀
+        - generic [ref=e9]: ⚡
+        - generic [ref=e10]: 🎯
+        - generic [ref=e11]: 💎
+      - paragraph [ref=e12]: 30 dias de trial grátis. Sem cartão de crédito.
+    - generic [ref=e14]:
+      - generic [ref=e15]:
+        - link "🌸 BeautyFlow" [ref=e16] [cursor=pointer]:
+          - /url: /
+          - generic [ref=e17]: 🌸
+          - generic [ref=e18]: BeautyFlow
+        - heading "Criar Conta" [level=2] [ref=e19]
+        - paragraph [ref=e20]: Configure sua clínica em minutos
+      - generic [ref=e21]:
+        - generic [ref=e22]:
+          - generic [ref=e23]: Nome da Clínica
+          - textbox "Clínica BeautyFlow" [ref=e24]: Test Clinic 1781539499203
+        - generic [ref=e25]:
+          - generic [ref=e26]: Seu Nome
+          - textbox "João Silva" [active] [ref=e27]
+        - generic [ref=e28]:
+          - generic [ref=e29]: Email
+          - textbox "seu@email.com" [ref=e30]: test-1781539498306@beautyflow.test
+        - generic [ref=e31]:
+          - generic [ref=e32]: Senha
+          - textbox "••••••••" [ref=e33]: SecurePassword123!@
+        - button "Cadastrar" [ref=e34]:
+          - text: Cadastrar
+          - img [ref=e35]
+      - paragraph [ref=e37]:
+        - text: Já tem conta?
+        - link "Entrar" [ref=e38] [cursor=pointer]:
+          - /url: /login
+  - generic [ref=e43] [cursor=pointer]:
+    - button "Open Next.js Dev Tools" [ref=e44]:
+      - img [ref=e45]
+    - generic [ref=e48]:
+      - button "Open issues overlay" [ref=e49]:
+        - generic [ref=e50]:
+          - generic [ref=e51]: "0"
+          - generic [ref=e52]: "1"
+        - generic [ref=e53]: Issue
+      - button "Collapse issues badge" [ref=e54]:
+        - img [ref=e55]
+  - alert [ref=e57]
+```

@@ -85,8 +85,29 @@ export class AuthUseCase {
     }
     
     logger.success("Clinic created successfully");
+    // 4.1 Ensure the clinic_id is propagated to the user's JWT
+    logger.debug("SignUp - Verifying JWT claims for clinic_id");
+    const maxAttempts = 3;
+    const retryDelayMs = 50;
+    for (let attempt = 0; attempt < maxAttempts; attempt++) {
+      try {
+        if (typeof supabase.auth.refreshSession === "function") {
+          await supabase.auth.refreshSession();
+        }
+        const { data: userData, error: userErr } = await supabase.auth.getUser();
+        if (!userErr && userData?.user?.app_metadata?.clinic_id) {
+          logger.success("JWT claims updated with clinic_id");
+          return Result.ok({ clinicId: clinicId as string });
+        }
+      } catch (e) {
+        logger.warn("Error while checking JWT claims");
+      }
+      // small delay before retrying
+      await new Promise((res) => setTimeout(res, retryDelayMs));
+    }
 
-    return Result.ok({ clinicId: clinicId as string });
+    logger.error("JWT claims not updated after retries");
+    return Result.fail("JWT claims not updated");
   }
 
   static async signIn(
