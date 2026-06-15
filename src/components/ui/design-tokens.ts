@@ -182,34 +182,34 @@ export default designTokens
 export const COLORS = {
   // Primary (Blue)
   primary: {
-    dark: '#1E40AF',
-    base: '#3B82F6',
-    light: '#DBEAFE',
+    dark: cssVar('--color-primary-dark'),
+    base: cssVar('--color-primary'),
+    light: cssVar('--color-primary-light'),
   },
   
   // Accent (Green)
   accent: {
-    base: '#10B981',
-    light: '#D1FAE5',
+    base: cssVar('--color-accent'),
+    light: cssVar('--color-accent-light'),
   },
   
   // Neutral
   neutral: {
-    bg: '#F8FAFC',
-    bgSecondary: '#F1F5F9',
-    text: '#1E293B',
-    textMuted: '#64748B',
-    border: '#E2E8F0',
+    bg: cssVar('--color-bg'),
+    bgSecondary: cssVar('--color-bg-secondary'),
+    text: cssVar('--color-text'),
+    textMuted: cssVar('--color-text-muted'),
+    border: cssVar('--color-border'),
   },
   
   // Status
   status: {
-    danger: '#EF4444',
-    dangerLight: '#FEE2E2',
-    warning: '#F59E0B',
-    warningLight: '#FEF3C7',
-    success: '#10B981',
-    successLight: '#D1FAE5',
+    danger: cssVar('--color-danger'),
+    dangerLight: cssVar('--color-danger-light'),
+    warning: cssVar('--color-warning'),
+    warningLight: cssVar('--color-warning-light'),
+    success: cssVar('--color-success'),
+    successLight: cssVar('--color-success-light'),
   },
 };
 
